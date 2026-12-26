@@ -1,0 +1,96 @@
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEST 123</title>
+<style>
+body {
+  background:#101827;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:25px 15px;
+}
+input,button {
+  width:100%;
+  box-sizing:border-box;
+  padding:14px;
+  margin:10px 0;
+  border-radius:9px;
+  font-size:16px;
+}
+input {background:white;border:0}
+button {background:#16a36a;color:white;border:0}
+.result {
+  background:#1e293b;
+  padding:18px;
+  border-radius:12px;
+  margin-top:15px;
+  overflow-wrap:anywhere;
+}
+</style>
+<link rel="manifest" href="manifest.json"></head>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+}
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+}
+</script><body>
+<h2>₿ Wallet Finder</h2>
+<p>بررسی موجودی آدرس بیت‌کوین</p>
+
+<input id="address" placeholder="آدرس عمومی بیت‌کوین را وارد کن">
+<button onclick="checkWallet()">بررسی موجودی</button>
+
+<div class="result" id="result">آماده بررسی</div>
+function clearWallet() {
+  document.getElementById("address").value = "";
+  document.getElementById("result").innerHTML = "";
+}
+<script>
+async function checkWallet() {
+ const address = document.getElementById("address").value.trim();
+ const result = document.getElementById("result");
+
+ if (!address) {
+   result.innerText = "لطفاً آدرس را وارد کن";
+   return;
+ }
+
+ result.innerText = "در حال بررسی...";
+
+ try {
+   const response = await fetch(console.log(data);
+     "https://blockstream.info/api/address/" + encodeURIComponent(address)
+   );
+
+   if (!response.ok) throw new Error("آدرس نامعتبر یا خطای سرور");
+
+   const data = await response.json();alert(JSON.stringify(data));
+
+   const confirmed =
+     data.chain_stats.funded_txo_sum -
+     data.chain_stats.spent_txo_sum;
+
+   const unconfirmed =
+     data.mempool_stats.funded_txo_sum -
+     data.mempool_stats.spent_txo_sum;
+
+   result.innerHTML =
+     "<p>موجودی تأییدشده: " +
+     (confirmed / 100000000).toFixed(8) + " BTC</p>" +
+     "<p>موجودی تأییدنشده: " +
+     (unconfirmed / 100000000).toFixed(8) + " BTC</p>" +
+     "<p>تعداد تراکنش‌ها: " +
+     data.chain_stats.tx_count + "</p>";
+
+ } catch (error) {
+   result.innerText = "خطا: " + error.message;
+ }
+}
+</script>
+</body>
+</html>
